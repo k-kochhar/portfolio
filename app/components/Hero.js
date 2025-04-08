@@ -28,7 +28,7 @@ export function Hero() {
 						CS @ University of Maryland
 					</h2>
                     <h2 className="text-md sm:text-xl font-semi mb-2 text-white">
-						7x Hackathon Winner
+						8x Hackathon Winner
 					</h2>
 					<p className="text-sm sm:text-md lg:w-96 sm:w-full mr-auto">
 						I&apos;m passionate about leveraging technology to solve real-world

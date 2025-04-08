@@ -9,12 +9,25 @@ import { useState } from "react"; // {{ edit_2 }}
 const project_data = [
 	{
 		data: {
+			id: 14,
+			title: "SixthSense",
+			image: "/SixthSense.png",
+			notable_info: ["Overall 1st Place at HackPrinceton 2025"],
+			description: "SixthSense is an assistive tool for the visually impaired that uses AI to convert visual input from RayBan Meta Glasses into real-time tactile feedback via a Glove/Gauntlet on each arm. It helps users identify and locate objects through unique vibration patterns and directional cues, enabling navigation without relying on hearing.",
+			short: "Haptic object detection",
+			technologies: ["Next.js", "Python", "YOLOv8", "Arduino"],
+			project_link: "https://devpost.com/software/sixthsense-xuw41r",
+			repo_link: "https://github.com/k-kochhar/SixthSense"
+		}
+	},
+	{
+		data: {
 			id: 13,
 			title: "SafeCall",
 			image: "/SafeCall.png",
 			notable_info: ["Winner of HenHacks 2025's Safety & Emergency Track"],
 			description: "SafeCall is a safety tool designed to assist users in high-risk situations by simulating real time voice interactions. It helps users discreetly seek help or create a believable excuse to leave unsafe environments, ensuring safety through adaptive AI conversations and emergency logging.",
-			short: "AI Safety Call System",
+			short: "AI safety call system",
 			technologies: ["Next.js", "FastAPI", "Twilio", "OpenAI"],
 			project_link: "https://devpost.com/software/safecall",
 			repo_link: "https://github.com/k-kochhar/SafeCall"
@@ -27,7 +40,7 @@ const project_data = [
 			image: "/firstwave.png",
 			notable_info: ["Winner of HackNYU 2025's Security and Privacy Track"],
 			description: "FirstWave is a platform designed to train employees to detect social engineering attacks via AI-powered simulations.",
-			short: "AI Social Engineering Training",
+			short: "AI social engineering training",
 			technologies: ["Next.js", "Express.js", "GPT4o", "Puppeteer", "MongoDB"],
 			project_link: "https://devpost.com/software/firstwave-5wbld1",
 			repo_link: "https://github.com/Laphatize/firstwave",

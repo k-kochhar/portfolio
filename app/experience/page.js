@@ -46,6 +46,7 @@ const experience_data = [
 			id: "engauge",
 			title: "Co-Founder & Software Engineer",
 			short: "Engauge",
+			dates: "2024 – 2025",
 			image: "/engauge.png",
 			description:
 				"A platform that analyzes lecture interactions to show instructors engagement trends and where students get confused.",

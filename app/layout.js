@@ -5,7 +5,7 @@ import { siteUrl } from "./site";
 const inter = Inter({ subsets: ["latin"] });
 
 const description =
-	"Kshitij Kochhar is a software engineer at AWS working on cloud infrastructure, co-founder of Equivly, and an 11x hackathon winner. Based in Seattle, WA.";
+	"Kshitij Kochhar is a software engineer at AWS working on cloud infrastructure and an 11x hackathon winner. Based in Seattle, WA.";
 
 export const metadata = {
 	metadataBase: new URL(siteUrl),

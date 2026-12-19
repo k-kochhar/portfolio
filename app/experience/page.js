@@ -5,7 +5,7 @@ import Link from "next/link";
 export const metadata = {
 	title: "experience",
 	description:
-		"Kshitij Kochhar's experience: Software Development Engineer at AWS, co-founder and CTO of Equivly, and earlier work at Engauge and CTFGuide. B.S. Computer Science, University of Maryland.",
+		"Kshitij Kochhar's experience: Software Development Engineer at AWS, previously co-founder and CTO of Equivly, plus earlier work at Engauge and CTFGuide. B.S. Computer Science, University of Maryland.",
 	alternates: { canonical: "/experience" },
 	openGraph: { url: "/experience" },
 };
@@ -26,9 +26,9 @@ const experience_data = [
 			id: "equivly",
 			title: "Co-Founder & CTO",
 			short: "Equivly",
-			dates: "2026 – Present",
+			dates: "2026",
 			description:
-				"Building a platform to simplify college credit transfers and course equivalencies.",
+				"Built a platform to simplify college credit transfers and course equivalencies.",
 			project_link: "https://www.equivly.com",
 		},
 	},

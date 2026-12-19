@@ -29,7 +29,7 @@ const project_data = [
 			id: "equivly",
 			title: "Equivly",
 			description:
-				"A platform to simplify college credit transfers and course equivalencies. I co-founded it and lead engineering.",
+				"A platform to simplify college credit transfers and course equivalencies. I co-founded it and led engineering as CTO.",
 			short: "Course equivalency and credit transfer platform",
 			project_link: "https://www.equivly.com",
 		},

@@ -47,8 +47,8 @@ export function Hero() {
 						11x hackathon winner
 					</h2>
 					<p className="text-sm sm:text-md lg:w-96 sm:w-full mr-auto">
-						I like building things. Currently working on cloud infrastructure
-						at AWS and occasionally building projects of my own.
+						i like building things. currently working on cloud infrastructure
+						at aws and occasionally building projects of my own.
 					</p>
 					<p className="text-sm sm:text-md mt-2">
 						<i className="fas fa-location-dot mr-2" aria-hidden="true"></i>

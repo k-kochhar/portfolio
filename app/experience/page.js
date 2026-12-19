@@ -1,50 +1,70 @@
-import { Hero } from "../components/Hero";
 import "@fortawesome/fontawesome-free/css/all.min.css";
-import { NavBar } from "../components/NavBar";
 import ExpCard from "./ExpCard";
 import Link from "next/link";
 
-const project_data = [
+export const metadata = {
+	title: "experience",
+	description:
+		"Kshitij Kochhar's experience: Software Development Engineer at AWS, co-founder and CTO of Equivly, and earlier work at Engauge and CTFGuide. B.S. Computer Science, University of Maryland.",
+	alternates: { canonical: "/experience" },
+	openGraph: { url: "/experience" },
+};
+
+const experience_data = [
 	{
 		data: {
-			id: 3,
-			title: "Incoming SDE Intern",
+			id: "aws-sde",
+			title: "Software Development Engineer",
+			short: "Amazon Web Services",
+			dates: "April 2026 – Present",
 			image: "/amazon-logo.webp",
-			description:
-				"Summer 2025",
-            short: "Amazon",
-			contribution:
-				"",
-			project_link: "",
+			description: "Working on EC2 infrastructure and capacity management.",
 		},
 	},
 	{
 		data: {
-			id: 2,
+			id: "equivly",
+			title: "Co-Founder & CTO",
+			short: "Equivly",
+			dates: "January 2026 – Present",
+			description:
+				"Building a platform to simplify college credit transfers and course equivalencies.",
+			project_link: "https://www.equivly.com",
+		},
+	},
+	{
+		data: {
+			id: "aws-intern",
+			title: "Software Development Engineer Intern",
+			short: "Amazon Web Services",
+			dates: "May 2025 – August 2025",
+			image: "/amazon-logo.webp",
+		},
+	},
+	{
+		data: {
+			id: "engauge",
 			title: "Co-Founder & Software Engineer",
+			short: "Engauge",
 			image: "/engauge.png",
 			description:
-				"Engauge is a platform designed to enhance student engagement by analyzing lecture interactions and providing summaries of engagement metrics, confusion areas, and more.",
-            short: "Engauge",
+				"A platform that analyzes lecture interactions to show instructors engagement trends and where students get confused.",
 			contribution:
-				"I built a data pipeline for processing student engagement data, implemented NLP models for summarization, and applied clustering algorithms for identifying areas of confusion. I am also working on fine-tuning LLMs and integrating RAG models for more accurate insights.",
+				"Built the data pipeline for engagement data, NLP summarization, and clustering to surface areas of confusion. Also worked on fine-tuning LLMs and adding RAG for more accurate insights.",
 			technologies: ["Next.js", "PostgreSQL", "Supabase", "Gemini"],
 			project_link: "https://engauge.live",
 		},
 	},
 	{
 		data: {
-			id: 1,
+			id: "ctfguide",
 			title: "Founding Engineer",
+			short: "CTFGuide",
 			image: "/CTFGuide.png",
 			description:
-				"CTFGuide is a cybersecurity education startup. It enables independent learning and provides AI " +
-				"grading solutions for academia.",
-            short: "CTFGuide",
+				"A cybersecurity education startup for independent learners, with AI grading for classrooms.",
 			contribution:
-				"I developed and integrated customizable user profiles," +
-				" built a comprehensive commenting system, and am currently working on developing" +
-				" more social features.",
+				"Built customizable user profiles, the commenting system, and other social features.",
 			technologies: ["Next.js", "Express.js", "PostgreSQL", "Firebase"],
 			project_link: "https://ctfguide.com",
 			repo_link: "https://github.com/ctfguide-tech",
@@ -55,8 +75,8 @@ const project_data = [
 export default function Page() {
 	return (
 		<main className="bg-black text-[#acb4b7] min-h-screen flex justify-center items-center flex-col">
-			<div className="max-w-3xl">
-                <div className="h-10"></div>
+			<div className="max-w-3xl w-full sm:w-auto">
+				<div className="h-10"></div>
 				<div className="flex justify-center gap-2 mb-10">
 					<Link href="/" passHref>
 						<button className="hover:bg-neutral-700 font-semi py-0.5 px-1 rounded">
@@ -69,21 +89,32 @@ export default function Page() {
 							projects
 						</button>
 					</Link>
-                    <p className="py-0.5"> / </p>
-                    <Link href="/experience" passHref>
+					<p className="py-0.5"> / </p>
+					<Link href="/experience" passHref>
 						<button className="hover:bg-neutral-700 font-semi py-0.5 px-1 rounded">
 							experience
 						</button>
 					</Link>
 				</div>
-			<h1 className="text-3xl text-white font-semibold pl-4 pb-10">experience</h1>
-			<div className="flex flex-col gap-4 px-4">
-				{project_data.map((project) => {
-                    return <ExpCard key={project.data.id} data={project.data} />;
-				})}
+				<h1 className="text-3xl text-white font-semibold pl-4 pb-10">experience</h1>
+				<div className="flex flex-col gap-4 px-4">
+					{experience_data.map((item) => {
+						return <ExpCard key={item.data.id} data={item.data} />;
+					})}
+				</div>
+
+				<h2 className="text-xl text-white font-semibold pl-4 pt-16 pb-6">education</h2>
+				<div className="px-4">
+					<div className="w-full sm:w-[448px] rounded-lg border border-neutral-800 p-4">
+						<p className="text-lg text-white font-bold">
+							University of Maryland, College Park
+						</p>
+						<p className="text-sm sm:text-md">B.S. Computer Science</p>
+						<p className="text-xs sm:text-sm text-neutral-500 mt-1">December 2025</p>
+					</div>
+				</div>
+				<div className={"h-24"} />
 			</div>
-			<div className={"h-24"} />
-                </div>
 		</main>
 	);
 }

@@ -1,32 +1,47 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import Link from "next/link";
-import Image from "next/image";
 import { useState } from "react";
+import Thumbnail from "../components/Thumbnail";
+
+const linkTypes = [
+	{ key: "demo_link", icon: "fas fa-external-link-alt", label: "Live Demo" },
+	{ key: "project_link", icon: "fas fa-external-link-alt", label: "View Project" },
+	{ key: "devpost_link", icon: "fas fa-code", label: "Devpost" },
+	{ key: "repo_link", icon: "fab fa-github", label: "View Repository" },
+];
 
 export default function ProjectCard({ data }) {
 	const [isExpanded, setIsExpanded] = useState(false);
+	const links = linkTypes.filter((type) => data[type.key]);
 
 	return (
 		<div className="text-white w-full sm:w-[448px] min-h-[90px] shadow-2xl rounded-lg transition-all p-2 pr-4 duration-300 ease-in-out border border-neutral-800 hover:border-white">
 			{/* Static content */}
-			<div
-				className="flex overflow-hidden cursor-pointer h-[90px]"
+			<button
+				type="button"
+				className="flex w-full text-left overflow-hidden cursor-pointer min-h-[90px]"
 				onClick={() => setIsExpanded(!isExpanded)}
+				aria-expanded={isExpanded}
 			>
-				<Image
-					src={data.image}
-					alt="Project Thumbnail"
-					width={96}
-					height={60}
-					className="object-cover rounded-lg w-32 sm:w-32 h-18"
-				/>
-				<div className="pl-4 p-1 flex-1">
-					<h2 className="text-lg text-white font-bold truncate">{data.title}</h2>
-					<h2 className="text-sm sm:text-md line-clamp-2">{data.short}</h2>
+				<Thumbnail src={data.image} title={data.title} />
+				<div className="pl-4 p-1 flex-1 min-w-0">
+					<h2 className="text-lg text-white font-bold leading-snug">{data.title}</h2>
+					<p className="text-sm sm:text-md text-[#acb4b7] line-clamp-1">{data.short}</p>
+					{data.award ? (
+						<p className="text-xs sm:text-sm text-neutral-300 mt-1">
+							<i className="fas fa-trophy mr-1.5 text-neutral-400" aria-hidden="true"></i>
+							{data.award}
+						</p>
+					) : (
+						data.event && (
+							<p className="text-xs sm:text-sm text-neutral-500 mt-1 truncate">
+								{data.event}
+							</p>
+						)
+					)}
 				</div>
-			</div>
+			</button>
 
 			{/* Expanded content */}
 			<div
@@ -36,30 +51,35 @@ export default function ProjectCard({ data }) {
 			>
 				{isExpanded && (
 					<div className="p-4">
-						{data.notable_info && (
-							<p className="text-sm font-bold">{data.notable_info}</p>
-						)}
+						{data.award && <p className="text-sm font-bold">{data.award}</p>}
 						<p className="mt-2">{data.description}</p>
-						<h3 className="text-xl font-semibold mt-2">
-							Notable Technologies:
-						</h3>
-						<ul className="list-disc list-inside">
-							{data.technologies.map((technology, index) => (
-								<li key={index}>{technology}</li>
-							))}
-						</ul>
-						<div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mt-4">
-							{data.project_link && (
-								<Link href={data.project_link}>
-									<i className="fas fa-external-link-alt"></i> View Project
-								</Link>
-							)}
-							{data.repo_link && (
-								<Link href={data.repo_link}>
-									<i className="fab fa-github"></i> View Repository
-								</Link>
-							)}
-						</div>
+						{data.technologies && (
+							<>
+								<h3 className="text-xl font-semibold mt-2">
+									Notable Technologies:
+								</h3>
+								<ul className="list-disc list-inside">
+									{data.technologies.map((technology) => (
+										<li key={technology}>{technology}</li>
+									))}
+								</ul>
+							</>
+						)}
+						{links.length > 0 && (
+							<div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end sm:justify-between gap-2 mt-4">
+								{links.map((type) => (
+									<Link
+										key={type.key}
+										href={data[type.key]}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="hover:text-gray-400"
+									>
+										<i className={type.icon}></i> {type.label}
+									</Link>
+								))}
+							</div>
+						)}
 					</div>
 				)}
 			</div>

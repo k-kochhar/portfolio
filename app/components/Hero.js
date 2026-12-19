@@ -25,32 +25,32 @@ export function Hero() {
 
 	return (
 		<div className="min-h-screen flex items-center justify-center bg-black py-10">
-			<div className="flex flex-wrap gap-x-5">
-				<div className="lg:block rounded-lg flex mx-auto my-auto justify-center">
+			<div className="flex flex-wrap lg:flex-nowrap items-center justify-center gap-x-6 gap-y-8">
+				<div className="flex justify-center w-full lg:w-auto shrink-0">
 					<Image
 						src="/headshot.jpg"
 						alt="Kshitij Kochhar"
-						width={300}
-						height={300}
+						width={340}
+						height={340}
 						priority
-						className="rounded-xl w-[200px] sm:w-[300px]"
+						className="rounded-xl w-[200px] sm:w-[260px] lg:w-[340px]"
 					/>
 				</div>
-				<div className="px-10 flex flex-col text-wrap pt-6 sm:pt-0">
+				<div className="px-10 flex flex-col text-wrap">
 					<h1 className="font-extrabold text-4xl sm:text-6xl mb-2 text-white">
 						Kshitij Kochhar
 					</h1>
 					<h2 className="text-xl sm:text-3xl font-semibold mb-2">
 						software engineer @ aws
 					</h2>
-					<h2 className="text-md sm:text-xl font-semi mb-2 text-white">
+					<h2 className="text-base sm:text-xl font-semi mb-2 text-white">
 						11x hackathon winner
 					</h2>
-					<p className="text-sm sm:text-md lg:w-96 sm:w-full mr-auto">
+					<p className="text-sm sm:text-base max-w-md">
 						i like building things. currently working on cloud infrastructure
-						at aws and occasionally building projects of my own.
+						at aws and occasionally making projects of my own.
 					</p>
-					<p className="text-sm sm:text-md mt-2">
+					<p className="text-sm sm:text-base mt-2">
 						<i className="fas fa-location-dot mr-2" aria-hidden="true"></i>
 						seattle, wa
 					</p>
@@ -58,15 +58,17 @@ export function Hero() {
 					<div className="flex justify-between mt-auto flex-wrap text-white pt-4">
 						<div>
 							<div className="flex gap-x-4 my-auto sm:justify-start">
-								<Link href="/projects" passHref>
-									<button className=" hover:bg-neutral-700 font-semi px-3 py-1 rounded border border-white">
-										Projects
-									</button>
+								<Link
+									href="/projects"
+									className="hover:bg-neutral-700 px-3 py-1.5 rounded border border-white"
+								>
+									projects
 								</Link>
-								<Link href="/experience" passHref>
-									<button className=" hover:bg-neutral-700 font-semi px-3 py-1 rounded border border-white">
-										Experience
-									</button>
+								<Link
+									href="/experience"
+									className="hover:bg-neutral-700 px-3 py-1.5 rounded border border-white"
+								>
+									experience
 								</Link>
 							</div>
 						</div>

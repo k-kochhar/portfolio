@@ -1,6 +1,6 @@
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import ProjectCard from "./ProjectCard";
-import Link from "next/link";
+import Breadcrumb from "../components/Breadcrumb";
 
 export const metadata = {
 	title: "projects",
@@ -15,7 +15,7 @@ const project_data = [
 		data: {
 			id: "sixthsense",
 			title: "SixthSense",
-			image: "/SixthSense.png",
+			image: "/sixthsense-tile.png",
 			award: "First Place Overall, HackPrinceton 2025",
 			award_short: "1st Overall · HackPrinceton 2025",
 			description: "Turns what Meta glasses see into touch, for people with visual impairments. YOLOv8 detects objects, each object gets its own vibration pattern on a glove, and servos on a gauntlet guide your hand toward where it is.",
@@ -42,7 +42,7 @@ const project_data = [
 			title: "Salient Labs",
 			image: "/salient.png",
 			award: "Best Use of Open Source Models (Baseten), Cal Hacks 12.0",
-			award_short: "Baseten Prize · Cal Hacks 12.0",
+			award_short: "Best Use of Baseten · Cal Hacks 2025",
 			description: "Video compression that follows where people actually look. A saliency model predicts the focal points in each frame, a GPU shader keeps those regions sharp and downsamples the rest, and the client scales it back up on playback.",
 			short: "Smarter video compression",
 			technologies: ["Next.js", "FastAPI", "PyTorch", "OpenGL", "FFmpeg", "Baseten"],
@@ -54,11 +54,11 @@ const project_data = [
 		data: {
 			id: "openswarm",
 			title: "OpenSwarm",
-			image: "/openswarm.jpg",
+			image: "/openswarm-tile.png",
 			event: "TreeHacks 2026",
 			description: "A framework for centralized swarm orchestration. A \"queen\" watches the world from overhead, breaks plain-language commands into tasks with an LLM, and directs simple worker robots. The same code drives simulated and physical bots.",
 			short: "Robot swarm orchestration",
-			technologies: ["Python", "PyTorch", "OpenCV", "ESP32", "Modal", "Claude / GPT / Gemini"],
+			technologies: ["Python", "PyTorch", "OpenCV", "ESP32", "Modal", "Claude, GPT & Gemini"],
 			devpost_link: "https://devpost.com/software/openswarm",
 			repo_link: "https://github.com/k-kochhar/OpenSwarm",
 		},
@@ -69,9 +69,9 @@ const project_data = [
 			title: "FirstWave",
 			image: "/firstwave.png",
 			award: "Security & Privacy Track winner, HackNYU 2025",
-			award_short: "1st, Security Track · HackNYU 2025",
+			award_short: "1st Security Track · HackNYU 2025",
 			description:
-				"Trains employees to spot social engineering attacks through AI-powered simulations.",
+				"Runs simulated social engineering attacks so employees learn to spot the real thing.",
 			short: "Social engineering training",
 			technologies: ["Next.js", "Express.js", "GPT-4o", "Puppeteer", "MongoDB"],
 			devpost_link: "https://devpost.com/software/firstwave-5wbld1",
@@ -84,9 +84,9 @@ const project_data = [
 			title: "SafeCall",
 			image: "/SafeCall.png",
 			award: "Safety & Emergency Category winner, HenHacks 2025",
-			award_short: "1st, Safety Track · HenHacks 2025",
+			award_short: "1st Safety Track · HenHacks 2025",
 			description: "A realistic AI phone call for when you need an excuse to leave an unsafe situation, or a discreet way to ask for help. Calls are logged with time, severity and last known location.",
-			short: "AI safety call system",
+			short: "Fake call to get out safely",
 			technologies: ["Next.js", "FastAPI", "Twilio", "OpenAI", "MongoDB"],
 			demo_link: "https://safecall.vercel.app/",
 			devpost_link: "https://devpost.com/software/safecall",
@@ -113,7 +113,7 @@ const project_data = [
 			title: "HopQuest",
 			image: "/hopquest.png",
 			award: "3rd Place, Gaming Track, HopHacks 2025",
-			award_short: "3rd, Gaming Track · HopHacks 2025",
+			award_short: "3rd Gaming Track · HopHacks 2025",
 			description:
 				"An NFC scavenger hunt. Players follow clues to physical NFC tags and claim them in order, while organizers manage the game from an admin dashboard. Progress syncs live.",
 			short: "NFC scavenger hunt",
@@ -138,12 +138,12 @@ const project_data = [
 		data: {
 			id: "hireflow",
 			title: "HireFlow",
-			image: "/HireFlow.png",
+			image: "/hireflow-tile.png",
 			award: "Best Use of Terraform, HoyaHacks 2025",
 			award_short: "Best Terraform · HoyaHacks 2025",
 			description:
-				"Automates the early stages of hiring: resume review, NLP-powered screening calls, and consistent candidate scores.",
-			short: "AI recruitment platform",
+				"Handles the early stages of hiring: resume review, automated screening calls, and consistent candidate scores.",
+			short: "Candidate screening",
 			technologies: ["React", "Next.js", "Flask", "MongoDB", "Terraform"],
 			devpost_link: "https://devpost.com/software/hireflow",
 			repo_link: "https://github.com/k-kochhar/HireFlow",
@@ -158,7 +158,7 @@ const project_data = [
 			award_short: "Best DEI Hack · PennApps 2024",
 			description:
 				"A finance app with personalized guidance, OCR receipt scanning, transaction tracking and budgeting.",
-			short: "AI financial manager",
+			short: "Budgeting + receipt scanning",
 			technologies: ["Tune AI", "Roboflow OCR", "Cerebras AI"],
 			devpost_link: "https://devpost.com/software/sera-2svk5u",
 			repo_link: "https://github.com/sera-financial",
@@ -168,9 +168,9 @@ const project_data = [
 		data: {
 			id: "medtap",
 			title: "MedTap",
-			image: "/MedTap.png",
+			image: "/medtap-tile.png",
 			award: "2nd Place, Patient Safety Track, HopHacks 2024",
-			award_short: "2nd, Patient Safety · HopHacks 2024",
+			award_short: "2nd Patient Safety · HopHacks 2024",
 			description:
 				"Lets first responders pull up a patient's critical medical info by tapping an NFC tag.",
 			short: "NFC emergency medical info",
@@ -183,13 +183,13 @@ const project_data = [
 		data: {
 			id: "nukenester",
 			title: "Nuke Nester",
-			image: "/NukeNester2.png",
+			image: "/nukenester-tile.png",
 			award: "Best Sustainability Hack, Bitcamp 2024",
 			award_short: "Best Sustainability · Bitcamp 2024",
 			description:
-				"Helps companies manage nuclear waste disposal safely and sustainably.",
+				"Helps companies plan nuclear waste disposal: pin disposal sites on a map, track how long materials take to decay, and see emissions stats.",
 			short: "Nuclear waste management",
-			technologies: ["Next.js", "MongoDB", "Express"],
+			technologies: ["Next.js", "Express", "MongoDB", "Mapbox"],
 			devpost_link: "https://devpost.com/software/nuke-nester",
 			repo_link: "https://github.com/NukeNester",
 		},
@@ -199,10 +199,10 @@ const project_data = [
 			id: "pigeonpost",
 			title: "PigeonPost",
 			image: "/PigeonPost.png",
-			event: "HackPrinceton",
+			event: "HackPrinceton 2024",
 			description:
 				"Live lecture transcription with contextual Q&A, so students can ask questions about what was just covered.",
-			short: "RAG based education tool",
+			short: "Lecture Q&A",
 			technologies: ["Next.js", "Qdrant", "Flask"],
 			project_link: "https://dorahacks.io/buidl/19412",
 			repo_link: "https://github.com/Pigeon-Post",
@@ -213,7 +213,7 @@ const project_data = [
 			id: "dear",
 			title: "Dear",
 			image: "/dear.png",
-			event: "Cal Hacks",
+			event: "Cal Hacks 2024",
 			description:
 				"A voice agent that offers familiar, personalized conversations to support people with Alzheimer's.",
 			short: "Voice agent for Alzheimer's",
@@ -226,7 +226,7 @@ const project_data = [
 		data: {
 			id: "traveltracker",
 			title: "Travel Tracker",
-			image: "/TravelTracker_Logo.png",
+			image: "/traveltracker-tile.png",
 			description:
 				"Maps mentions of places on Reddit in real time. Uses NLP to pull out locations, geocodes them, and pushes live updates over Socket.io.",
 			short: "Travel mention tracker",
@@ -266,29 +266,9 @@ const archive_data = [
 
 export default function Page() {
 	return (
-		<main className="bg-black text-[#acb4b7] min-h-screen flex justify-center items-center flex-col">
+		<main className="bg-black text-[#acb4b7] min-h-screen flex items-center flex-col">
 			<div className="max-w-3xl w-full sm:w-auto">
-				<div className="h-24"></div>
-				<div className="flex justify-center gap-2 mb-10">
-					<Link href="/" passHref>
-						<button className="hover:bg-neutral-700 font-semi py-0.5 px-1 rounded">
-							home
-						</button>
-					</Link>
-					<p className="py-0.5"> / </p>
-					<Link href="/projects" passHref>
-						<button className="hover:bg-neutral-700 font-semi py-0.5 px-1 rounded">
-							projects
-						</button>
-					</Link>
-					<p className="py-0.5"> / </p>
-
-					<Link href="/experience" passHref>
-						<button className="hover:bg-neutral-700 font-semi py-0.5 px-1 rounded">
-							experience
-						</button>
-					</Link>
-				</div>
+				<Breadcrumb current="/projects" />
 				<h1 className="text-3xl text-white font-semibold pl-4 pb-10">
 					projects
 				</h1>
@@ -301,7 +281,7 @@ export default function Page() {
 				<h2 className="text-xl text-white font-semibold pl-4 pt-16 pb-2">
 					archive
 				</h2>
-				<p className="text-sm pl-4 pb-6">early stuff from when I was starting out.</p>
+				<p className="text-sm pl-4 pb-6">early stuff from when i was starting out.</p>
 				<div className="flex flex-col gap-4 px-4">
 					{archive_data.map((project) => {
 						return <ProjectCard key={project.data.id} data={project.data} />;

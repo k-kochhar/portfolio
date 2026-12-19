@@ -104,7 +104,7 @@ const project_data = [
 		data: {
 			id: "hopquest",
 			title: "HopQuest",
-			event: "HopHacks",
+			award: "3rd Place, Gaming Track, HopHacks 2025",
 			description:
 				"An NFC scavenger hunt. Players follow clues to physical NFC tags and claim them in order, while organizers manage the game from an admin dashboard. Progress syncs live.",
 			short: "NFC scavenger hunt",
@@ -158,7 +158,7 @@ const project_data = [
 			id: "medtap",
 			title: "MedTap",
 			image: "/MedTap.png",
-			award: "Patient Safety Track winner, HopHacks 2024",
+			award: "2nd Place, Patient Safety Track, HopHacks 2024",
 			description:
 				"Lets first responders pull up a patient's critical medical info by tapping an NFC tag.",
 			short: "NFC-based emergency medical data access",

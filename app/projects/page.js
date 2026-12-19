@@ -5,7 +5,7 @@ import Breadcrumb from "../components/Breadcrumb";
 export const metadata = {
 	title: "projects",
 	description:
-		"Projects by Kshitij Kochhar, mostly built at hackathons: SixthSense, Equivly, Salient Labs, OpenSwarm, FirstWave, SafeCall, Focus Flow and more.",
+		"Projects by Kshitij Kochhar, mostly built at hackathons: SixthSense, Salient Labs, OpenSwarm, FirstWave, SafeCall, Focus Flow and more.",
 	alternates: { canonical: "/projects" },
 	openGraph: { url: "/projects" },
 };
@@ -23,17 +23,6 @@ const project_data = [
 			technologies: ["Next.js", "Python", "YOLOv8", "Arduino"],
 			devpost_link: "https://devpost.com/software/sixthsense-xuw41r",
 			repo_link: "https://github.com/k-kochhar/SixthSense",
-		},
-	},
-	{
-		data: {
-			id: "equivly",
-			title: "Equivly",
-			image: "/equivly.png",
-			description:
-				"A platform to simplify college credit transfers and course equivalencies. I co-founded it and led engineering as CTO.",
-			short: "Credit transfer platform",
-			project_link: "https://www.equivly.com",
 		},
 	},
 	{

@@ -17,7 +17,7 @@ const experience_data = [
 			title: "Software Development Engineer",
 			short: "Amazon Web Services",
 			dates: "2026 – Present",
-			image: "/amazon-logo.webp",
+			image: "/aws.png",
 			description: "Working on EC2 infrastructure and capacity management.",
 		},
 	},
@@ -27,6 +27,7 @@ const experience_data = [
 			title: "Co-Founder & CTO",
 			short: "Equivly",
 			dates: "2026",
+			image: "/equivly.png",
 			description:
 				"Built a platform to simplify college credit transfers and course equivalencies.",
 			project_link: "https://www.equivly.com",
@@ -38,7 +39,7 @@ const experience_data = [
 			title: "Software Development Engineer Intern",
 			short: "Amazon Web Services",
 			dates: "2025",
-			image: "/amazon-logo.webp",
+			image: "/aws.png",
 		},
 	},
 	{
@@ -61,6 +62,7 @@ const experience_data = [
 			id: "ctfguide",
 			title: "Founding Engineer",
 			short: "CTFGuide",
+			dates: "2023 – 2025",
 			image: "/CTFGuide.png",
 			description:
 				"A cybersecurity education startup for independent learners, with AI grading for classrooms.",

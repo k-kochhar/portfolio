@@ -30,10 +30,10 @@ export function Hero() {
 					<Image
 						src="/headshot.jpg"
 						alt="Kshitij Kochhar"
-						width={270}
-						height={270}
+						width={300}
+						height={300}
 						priority
-						className="rounded-xl w-[95%] sm:w-[270px]"
+						className="rounded-xl w-[200px] sm:w-[300px]"
 					/>
 				</div>
 				<div className="px-10 flex flex-col text-wrap pt-6 sm:pt-0">

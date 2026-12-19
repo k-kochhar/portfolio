@@ -15,15 +15,15 @@ export default function ExpCard({ data }) {
 			{/* Static content */}
 			<button
 				type="button"
-				className={`flex w-full text-left overflow-hidden min-h-[90px] ${
+				className={`flex w-full items-center text-left overflow-hidden min-h-[80px] ${
 					hasDetails ? "cursor-pointer" : "cursor-default"
 				}`}
 				onClick={() => hasDetails && setIsExpanded(!isExpanded)}
 				aria-expanded={hasDetails ? isExpanded : undefined}
 			>
 				<Thumbnail src={data.image} title={data.short} />
-				<div className="pl-4 p-1 flex-1 min-w-0">
-					<h2 className="text-lg text-white font-bold leading-snug">{data.title}</h2>
+				<div className="pl-3 sm:pl-4 p-1 flex-1 min-w-0">
+					<h2 className="text-base sm:text-lg text-white font-bold leading-snug">{data.title}</h2>
 					<p className="text-sm sm:text-md text-[#acb4b7] truncate">{data.short}</p>
 					{data.dates && (
 						<p className="text-xs sm:text-sm text-neutral-500 mt-1">{data.dates}</p>

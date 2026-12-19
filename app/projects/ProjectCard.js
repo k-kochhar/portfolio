@@ -14,24 +14,29 @@ const linkTypes = [
 export default function ProjectCard({ data }) {
 	const [isExpanded, setIsExpanded] = useState(false);
 	const links = linkTypes.filter((type) => data[type.key]);
+	// On phones the year is dropped from the card label so it stays on one line;
+	// the full award (with year) shows when the card is opened.
+	const [, awardLabel, awardYear] =
+		(data.award_short || data.award || "").match(/^(.*?)( \d{4})?$/) || [];
 
 	return (
 		<div className="text-white w-full sm:w-[448px] min-h-[90px] shadow-2xl rounded-lg transition-all p-2 pr-4 duration-300 ease-in-out border border-neutral-800 hover:border-white">
 			{/* Static content */}
 			<button
 				type="button"
-				className="flex w-full text-left overflow-hidden cursor-pointer min-h-[90px]"
+				className="flex w-full items-center text-left overflow-hidden cursor-pointer min-h-[80px]"
 				onClick={() => setIsExpanded(!isExpanded)}
 				aria-expanded={isExpanded}
 			>
 				<Thumbnail src={data.image} title={data.title} />
-				<div className="pl-4 p-1 flex-1 min-w-0">
-					<h2 className="text-lg text-white font-bold leading-snug">{data.title}</h2>
-					<p className="text-sm sm:text-md text-[#acb4b7] line-clamp-1">{data.short}</p>
+				<div className="pl-3 sm:pl-4 p-1 flex-1 min-w-0">
+					<h2 className="text-base sm:text-lg text-white font-bold leading-snug">{data.title}</h2>
+					<p className="text-sm sm:text-md text-[#acb4b7] truncate">{data.short}</p>
 					{data.award ? (
-						<p className="text-xs sm:text-sm text-neutral-300 mt-1">
+						<p className="text-xs sm:text-sm text-neutral-300 mt-1 line-clamp-2">
 							<i className="fas fa-trophy mr-1.5 text-neutral-400" aria-hidden="true"></i>
-							{data.award}
+							{awardLabel}
+							{awardYear && <span className="hidden sm:inline">{awardYear}</span>}
 						</p>
 					) : (
 						data.event && (
